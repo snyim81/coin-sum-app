@@ -6,7 +6,7 @@
 
 - 단계: 단계 7 완료
 - 구현 완료: 프로젝트 환경, 예제 데이터 읽기 모듈, 영상 처리 동전 검출, Streamlit 동전 탭, 입력 오류 처리, 게시 준비, 최종 테스트
-- 확인 대기: 사용자가 브라우저에서 Streamlit Community Cloud의 GitHub 계정 승인을 완료
+- 확인 대기: Streamlit 빌드가 종료되고 공개 앱 페이지가 정상 실행되는지 확인
 
 ## 완료된 작업
 
@@ -37,7 +37,7 @@
 
 ## 다음 단계
 
-모든 구현 단계가 완료됐습니다. 원격 GitHub push와 Streamlit Community Cloud 배포는 사용자 계정 인증이 필요하므로 실제로 실행하지 않았습니다.
+모든 구현과 `snyim81/coin-sum-app` 저장소 푸시는 완료됐습니다. 의존성 버전 오류를 수정한 후 재배포가 진행됩니다.
 
 ## 검증 기록
 
@@ -70,7 +70,17 @@
 - 단계 6 검증: `.venv`, 캐시, `.vscode`가 Git 상태에서 제외됨
 - 단계 7 검증: 개인정보 테스트 `2 passed`
 - 단계 7 검증: 전체 pytest `13 passed in 1.06s`- 계정 인증: GitHub CLI에서 `hcmhcm8686` 계정 로그인 확인
-- 계정 인증 대기: 브라우저에서 GitHub와 Streamlit Community Cloud 연동 승인 필요
+- 계정 인증: Streamlit Community Cloud가 `snyim81` 계정으로 로그인 확인
+- 계정 인증: GitHub에 `snyim81/coin-sum-app` 공개 저장소 생성 확인
+- 계정 인증 대기: 기존 커밋 푸시 권한은 hcmhcm8686 자격 증명으로 거절됨
+- 계정 인증 완료: GitHub CLI에서 snyim81 활성 계정 확인
+- 계정 인증: `git push -u origin master` 성공
+- 배포 성공: Streamlit 앱 배포 요청 제출 성공
+- 배포 URL: https://coin-sum-app-8kaatspyi4gycypsc3fo5l.streamlit.app/
+- 배포 경로: `snyim81/coin-sum-app/master/app.py`
+- 배포 실패 원인: Streamlit Cloud에서 `opencv-python-headless==5.1.0`을 찾지 못함
+- 배포 수정: 실제 배포 가능한 패키지 버전 `opencv-python-headless==5.1.0.95`로 변경
+- 배포 재검증: `pip check` 성공 및 전체 pytest `13 passed in 1.05s`
 ## 확인이 필요한 사항
 
 1. 동전 500원이 없는 사진에서 기준 동전을 사용자가 직접 지정할지 여부
