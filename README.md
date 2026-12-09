@@ -59,3 +59,7 @@ Streamlit 앱 실행:
 5. 배포 후 위 예제 6장과 파일 업로드를 확인합니다.
 
 실제 GitHub push와 Streamlit 배포는 사용자 계정 인증과 저장소 권한이 필요합니다.
+
+## 공개 앱
+
+https://coin-sum-app-8kaatspyi4gycypsc3fo5l.streamlit.app/
